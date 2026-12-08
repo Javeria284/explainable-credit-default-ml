@@ -2,7 +2,7 @@
 
 An end-to-end machine learning application that predicts whether a credit card client will default on next month's payment and explains every prediction with **LIME** and **SHAP**, including fidelity, reconstruction and agreement diagnostics. Built for *Introduction to Machine Learning, Project 2* (IBA, Fall 2026).
 
-- **Live app:** [ADD STREAMLIT URL AFTER DEPLOYMENT]
+- **Live app:** https://credit-default-xai-iba.streamlit.app
 - **Repository:** https://github.com/Javeria284/explainable-credit-default-ml
 
 ## Problem statement
@@ -81,7 +81,7 @@ python -m pytest -v
 ```
 
 ## Deployment
-Target platform: Streamlit Community Cloud, from this repository (branch `main`, entry point `app/app.py`, Python 3.12).
+Deployed on Streamlit Community Cloud from this repository (branch `main`, entry point `app/app.py`, Python 3.12).
 
 ## Repository structure
 ```

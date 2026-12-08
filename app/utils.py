@@ -110,8 +110,7 @@ def plain_language(prob: float, threshold: float, shap_table: pd.DataFrame, feat
         text += "The factors that pulled the risk **down** the most were: " + "; ".join(downs) + ". "
     text += ("These explanations describe how the model uses the information it was given; they are not proof "
              "that any factor *causes* default, and changing one value will not necessarily change the outcome.")
-    return text.replace("$", "\\$")   # "NT$" twice would otherwise be rendered as LaTeX
-
+    return text.replace("$", "\\$")  # stop Streamlit reading NT$ ... NT$ as LaTeX
 
 DISCLAIMER = (
     "⚠️ **Limitations.** This is a university project model trained on 2005 data from one Taiwanese bank. "
