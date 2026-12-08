@@ -1,0 +1,602 @@
+{
+  "summary": {
+    "n_observations": 30,
+    "lime_fidelity_weighted_r2": {
+      "mean": 0.1457212075104015,
+      "median": 0.1327773939133241,
+      "std": 0.06993026118958577,
+      "min": 0.07019415856637978,
+      "max": 0.31321865585011077
+    },
+    "lime_unweighted_r2": {
+      "mean": 0.14351622913856604,
+      "median": 0.12897105501843892,
+      "std": 0.07046574955123944,
+      "min": 0.06810289598170982,
+      "max": 0.31414276551750453
+    },
+    "lime_fidelity_bands": {
+      "Poor - do not rely on it": 30
+    },
+    "surrogate_abs_gap": {
+      "mean": 0.060759303157510984,
+      "median": 0.0349790186582675,
+      "std": 0.0690726577679469,
+      "min": 0.0023067911245951145,
+      "max": 0.35523496192484677
+    },
+    "shap_reconstruction_error_logodds": {
+      "mean": 8.302488056869765e-07,
+      "median": 7.791035514514988e-07,
+      "std": 7.31092052582962e-07,
+      "min": 2.6095987482044336e-08,
+      "max": 3.0115971445532352e-06
+    },
+    "shap_reconstruction_error_probability": {
+      "mean": 7.36866385256385e-08,
+      "median": 6.596308495254721e-08,
+      "std": 5.5103051689069184e-08,
+      "min": 2.175324975706161e-09,
+      "max": 2.275945400198598e-07
+    },
+    "top3_agreement": {
+      "mean": 0.6666666666666667,
+      "median": 0.6666666666666666,
+      "std": 0.29032944690379514,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top3_agreement_distribution": {
+      "0/3": 3,
+      "1/3": 2,
+      "2/3": 17,
+      "3/3": 8
+    },
+    "directional_agreement": {
+      "n_with_shared": 27,
+      "mean": 0.95679012345679,
+      "median": 1.0,
+      "fully_consistent_share": 0.8888888888888888
+    },
+    "seconds": 19.9
+  },
+  "cases": {
+    "case1_high_fidelity_strong_agreement": {
+      "observation_id": 3565,
+      "input": {
+        "LIMIT_BAL": 110000.0,
+        "SEX": "Female",
+        "EDUCATION": "Graduate school",
+        "MARRIAGE": "Single",
+        "AGE": 25.0,
+        "PAY_1": 2.0,
+        "PAY_2": 2.0,
+        "PAY_3": 2.0,
+        "PAY_4": -1.0,
+        "PAY_5": -1.0,
+        "PAY_6": 0.0,
+        "BILL_AMT1": 2729.0,
+        "BILL_AMT2": 4382.0,
+        "BILL_AMT3": 1972.0,
+        "BILL_AMT4": 1426.0,
+        "BILL_AMT5": 5660.0,
+        "BILL_AMT6": 5660.0,
+        "PAY_AMT1": 4340.0,
+        "PAY_AMT2": 5.0,
+        "PAY_AMT3": 1426.0,
+        "PAY_AMT4": 5660.0,
+        "PAY_AMT5": 0.0,
+        "PAY_AMT6": 0.0
+      },
+      "actual_label": 1,
+      "metrics": {
+        "observation_id": 3565,
+        "actual": 1,
+        "pred_prob": 0.7174500823020935,
+        "lime_fidelity": 0.2661746680524585,
+        "lime_unweighted_r2": 0.2628829232776152,
+        "lime_band": "Poor - do not rely on it",
+        "blackbox_pred": 0.7174500823020935,
+        "surrogate_pred": 0.36221512037724674,
+        "surrogate_gap": 0.35523496192484677,
+        "shap_baseline_logodds": -1.6182496007792375,
+        "shap_reconstruction_error": 5.65775219563136e-07,
+        "shap_reconstruction_error_prob": 1.2087079981348836e-07,
+        "lime_top3": "PAY_1|PAY_2|PAY_3",
+        "shap_top3": "PAY_1|PAY_2|PAY_3",
+        "shared_features": "PAY_1|PAY_2|PAY_3",
+        "n_shared": 3,
+        "top3_agreement": 1.0,
+        "directional_agreement": 1.0
+      },
+      "lime": [
+        {
+          "feature": "PAY_1",
+          "condition": "PAY_1 > 0.00",
+          "weight": 0.11889762034161531,
+          "value": 2.0
+        },
+        {
+          "feature": "PAY_2",
+          "condition": "PAY_2 > 0.00",
+          "weight": 0.05110482355017735,
+          "value": 2.0
+        },
+        {
+          "feature": "PAY_3",
+          "condition": "PAY_3 > 0.00",
+          "weight": 0.037468063929069755,
+          "value": 2.0
+        },
+        {
+          "feature": "PAY_AMT2",
+          "condition": "PAY_AMT2 <= 867.50",
+          "weight": 0.03164335831105656,
+          "value": 5.0
+        },
+        {
+          "feature": "BILL_AMT3",
+          "condition": "BILL_AMT3 <= 2785.50",
+          "weight": -0.020476507962458607,
+          "value": 1972.0
+        }
+      ],
+      "shap_top5": [
+        {
+          "feature": "PAY_1",
+          "value": 2.0,
+          "shap_log_odds": 1.541657758263682,
+          "shap_probability": 0.31205848600602654
+        },
+        {
+          "feature": "PAY_2",
+          "value": 2.0,
+          "shap_log_odds": 0.3976248438769835,
+          "shap_probability": 0.08128230290223888
+        },
+        {
+          "feature": "PAY_3",
+          "value": 2.0,
+          "shap_log_odds": 0.3037571739944997,
+          "shap_probability": 0.06207971349716787
+        },
+        {
+          "feature": "BILL_AMT1",
+          "value": 2729.0,
+          "shap_log_odds": 0.1758228812093148,
+          "shap_probability": 0.037074780437004434
+        },
+        {
+          "feature": "PAY_AMT6",
+          "value": 0.0,
+          "shap_log_odds": 0.15294319260312478,
+          "shap_probability": 0.03073808750335518
+        }
+      ],
+      "agreement": {
+        "lime_top": [
+          "PAY_1",
+          "PAY_2",
+          "PAY_3"
+        ],
+        "shap_top": [
+          "PAY_1",
+          "PAY_2",
+          "PAY_3"
+        ],
+        "shared": [
+          "PAY_1",
+          "PAY_2",
+          "PAY_3"
+        ],
+        "n_shared": 3,
+        "top_k_agreement": 1.0,
+        "directional": {
+          "PAY_1": "same",
+          "PAY_2": "same",
+          "PAY_3": "same"
+        },
+        "directional_agreement": 1.0
+      }
+    },
+    "case2_low_fidelity": {
+      "observation_id": 1186,
+      "input": {
+        "LIMIT_BAL": 210000.0,
+        "SEX": "Male",
+        "EDUCATION": "University",
+        "MARRIAGE": "Married",
+        "AGE": 42.0,
+        "PAY_1": -1.0,
+        "PAY_2": -1.0,
+        "PAY_3": -1.0,
+        "PAY_4": -1.0,
+        "PAY_5": -1.0,
+        "PAY_6": -1.0,
+        "BILL_AMT1": 3096.0,
+        "BILL_AMT2": 5260.0,
+        "BILL_AMT3": 3298.0,
+        "BILL_AMT4": 2972.0,
+        "BILL_AMT5": 975.0,
+        "BILL_AMT6": 3441.0,
+        "PAY_AMT1": 5260.0,
+        "PAY_AMT2": 3298.0,
+        "PAY_AMT3": 2972.0,
+        "PAY_AMT4": 975.0,
+        "PAY_AMT5": 3441.0,
+        "PAY_AMT6": 1666.0
+      },
+      "actual_label": 0,
+      "metrics": {
+        "observation_id": 1186,
+        "actual": 0,
+        "pred_prob": 0.11832010746002197,
+        "lime_fidelity": 0.07019415856637978,
+        "lime_unweighted_r2": 0.06810289598170982,
+        "lime_band": "Poor - do not rely on it",
+        "blackbox_pred": 0.11832010746002197,
+        "surrogate_pred": 0.08970326389555718,
+        "surrogate_gap": 0.028616843564464797,
+        "shap_baseline_logodds": -1.6182496007792375,
+        "shap_reconstruction_error": 8.272687970212189e-07,
+        "shap_reconstruction_error_prob": 7.818544875415334e-08,
+        "lime_top3": "PAY_1|LIMIT_BAL|PAY_AMT1",
+        "shap_top3": "PAY_1|PAY_AMT1|PAY_2",
+        "shared_features": "PAY_1|PAY_AMT1",
+        "n_shared": 2,
+        "top3_agreement": 0.6666666666666666,
+        "directional_agreement": 1.0
+      },
+      "lime": [
+        {
+          "feature": "PAY_1",
+          "condition": "PAY_1 <= -1.00",
+          "weight": -0.041678996714633855,
+          "value": -1.0
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "condition": "140000.00 < LIMIT_BAL <= 240000.00",
+          "weight": -0.02670929241778327,
+          "value": 210000.0
+        },
+        {
+          "feature": "PAY_AMT1",
+          "condition": "PAY_AMT1 > 5005.00",
+          "weight": -0.023860902593205825,
+          "value": 5260.0
+        },
+        {
+          "feature": "MARRIAGE",
+          "condition": "MARRIAGE=Married",
+          "weight": 0.018170107200710793,
+          "value": 1.0
+        },
+        {
+          "feature": "AGE",
+          "condition": "AGE > 41.00",
+          "weight": 0.013128041348015918,
+          "value": 42.0
+        }
+      ],
+      "shap_top5": [
+        {
+          "feature": "PAY_AMT1",
+          "value": 5260.0,
+          "shap_log_odds": -0.18048579985043034,
+          "shap_probability": -0.024334128648162
+        },
+        {
+          "feature": "PAY_1",
+          "value": -1.0,
+          "shap_log_odds": -0.1633987947562491,
+          "shap_probability": -0.03375725434039769
+        },
+        {
+          "feature": "PAY_AMT3",
+          "value": 2972.0,
+          "shap_log_odds": -0.0655731574580932,
+          "shap_probability": -0.00964247578021023
+        },
+        {
+          "feature": "BILL_AMT1",
+          "value": 3096.0,
+          "shap_log_odds": 0.06252061350707663,
+          "shap_probability": 0.005430042730842782
+        },
+        {
+          "feature": "PAY_2",
+          "value": -1.0,
+          "shap_log_odds": -0.06096469653450185,
+          "shap_probability": -0.011830258848692477
+        }
+      ],
+      "agreement": {
+        "lime_top": [
+          "PAY_1",
+          "LIMIT_BAL",
+          "PAY_AMT1"
+        ],
+        "shap_top": [
+          "PAY_1",
+          "PAY_AMT1",
+          "PAY_2"
+        ],
+        "shared": [
+          "PAY_1",
+          "PAY_AMT1"
+        ],
+        "n_shared": 2,
+        "top_k_agreement": 0.6666666666666666,
+        "directional": {
+          "PAY_1": "same",
+          "PAY_AMT1": "same"
+        },
+        "directional_agreement": 1.0
+      }
+    },
+    "case3_disagreement": {
+      "observation_id": 438,
+      "input": {
+        "LIMIT_BAL": 200000.0,
+        "SEX": "Female",
+        "EDUCATION": "Graduate school",
+        "MARRIAGE": "Single",
+        "AGE": 38.0,
+        "PAY_1": -1.0,
+        "PAY_2": -1.0,
+        "PAY_3": -2.0,
+        "PAY_4": -2.0,
+        "PAY_5": -1.0,
+        "PAY_6": -1.0,
+        "BILL_AMT1": 399.0,
+        "BILL_AMT2": 0.0,
+        "BILL_AMT3": 0.0,
+        "BILL_AMT4": 0.0,
+        "BILL_AMT5": 218.0,
+        "BILL_AMT6": 270.0,
+        "PAY_AMT1": 0.0,
+        "PAY_AMT2": 0.0,
+        "PAY_AMT3": 0.0,
+        "PAY_AMT4": 218.0,
+        "PAY_AMT5": 270.0,
+        "PAY_AMT6": 317.0
+      },
+      "actual_label": 0,
+      "metrics": {
+        "observation_id": 438,
+        "actual": 0,
+        "pred_prob": 0.27214503288269043,
+        "lime_fidelity": 0.08314833952336098,
+        "lime_unweighted_r2": 0.08107945004010697,
+        "lime_band": "Poor - do not rely on it",
+        "blackbox_pred": 0.27214503288269043,
+        "surrogate_pred": 0.12081937663634608,
+        "surrogate_gap": 0.15132565624634436,
+        "shap_baseline_logodds": -1.6182496007792375,
+        "shap_reconstruction_error": 4.450435895364535e-07,
+        "shap_reconstruction_error_prob": 7.671451146551433e-08,
+        "lime_top3": "PAY_1|PAY_AMT2|LIMIT_BAL",
+        "shap_top3": "BILL_AMT1|PAY_AMT3|PAY_AMT1",
+        "shared_features": "",
+        "n_shared": 0,
+        "top3_agreement": 0.0,
+        "directional_agreement": NaN
+      },
+      "lime": [
+        {
+          "feature": "PAY_1",
+          "condition": "PAY_1 <= -1.00",
+          "weight": -0.04198132175522136,
+          "value": -1.0
+        },
+        {
+          "feature": "PAY_AMT2",
+          "condition": "PAY_AMT2 <= 867.50",
+          "weight": 0.03127679501714637,
+          "value": 0.0
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "condition": "140000.00 < LIMIT_BAL <= 240000.00",
+          "weight": -0.025198861030962492,
+          "value": 200000.0
+        },
+        {
+          "feature": "BILL_AMT3",
+          "condition": "BILL_AMT3 <= 2785.50",
+          "weight": -0.019740422259973377,
+          "value": 0.0
+        },
+        {
+          "feature": "PAY_AMT1",
+          "condition": "PAY_AMT1 <= 1000.00",
+          "weight": 0.019119624384729424,
+          "value": 0.0
+        }
+      ],
+      "shap_top5": [
+        {
+          "feature": "BILL_AMT1",
+          "value": 399.0,
+          "shap_log_odds": 0.30265739538233905,
+          "shap_probability": 0.0436201326491704
+        },
+        {
+          "feature": "PAY_AMT3",
+          "value": 0.0,
+          "shap_log_odds": 0.2306693844876281,
+          "shap_probability": 0.03594723386850511
+        },
+        {
+          "feature": "PAY_AMT1",
+          "value": 0.0,
+          "shap_log_odds": 0.20176297844649527,
+          "shap_probability": 0.029337910181673133
+        },
+        {
+          "feature": "PAY_AMT2",
+          "value": 0.0,
+          "shap_log_odds": 0.18101686769841763,
+          "shap_probability": 0.026603408880216995
+        },
+        {
+          "feature": "PAY_AMT4",
+          "value": 218.0,
+          "shap_log_odds": 0.10723358752744389,
+          "shap_probability": 0.015690454402082464
+        }
+      ],
+      "agreement": {
+        "lime_top": [
+          "PAY_1",
+          "PAY_AMT2",
+          "LIMIT_BAL"
+        ],
+        "shap_top": [
+          "BILL_AMT1",
+          "PAY_AMT3",
+          "PAY_AMT1"
+        ],
+        "shared": [],
+        "n_shared": 0,
+        "top_k_agreement": 0.0,
+        "directional": {},
+        "directional_agreement": NaN
+      }
+    }
+  },
+  "seed_stability": {
+    "observation_id": 1482,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "top3_by_seed": {
+      "1": [
+        "LIMIT_BAL",
+        "PAY_1",
+        "PAY_AMT4"
+      ],
+      "2": [
+        "LIMIT_BAL",
+        "PAY_1",
+        "PAY_AMT4"
+      ],
+      "3": [
+        "LIMIT_BAL",
+        "PAY_1",
+        "PAY_AMT2"
+      ],
+      "4": [
+        "LIMIT_BAL",
+        "PAY_1",
+        "PAY_AMT6"
+      ],
+      "5": [
+        "LIMIT_BAL",
+        "PAY_1",
+        "PAY_AMT2"
+      ]
+    },
+    "distinct_top3_sets": 3,
+    "weighted_r2_by_seed": {
+      "1": 0.13359353775804905,
+      "2": 0.11684090675360448,
+      "3": 0.14098984221220567,
+      "4": 0.12848338039390805,
+      "5": 0.13309849720122024
+    },
+    "features_always_top3": [
+      "LIMIT_BAL",
+      "PAY_1"
+    ],
+    "any_sign_flip": false
+  },
+  "kernel_width_sensitivity": [
+    {
+      "kernel_width": 1.798,
+      "multiplier": 0.5,
+      "weighted_r2": 0.14101375598866617,
+      "unweighted_r2": 0.126513870203124,
+      "surrogate_pred": 0.21685512646115512,
+      "blackbox_pred": 0.23933298885822296,
+      "top3": "LIMIT_BAL|PAY_1|MARRIAGE"
+    },
+    {
+      "kernel_width": 3.597,
+      "multiplier": 1.0,
+      "weighted_r2": 0.13014990554846018,
+      "unweighted_r2": 0.1267472725265324,
+      "surrogate_pred": 0.21650240719745711,
+      "blackbox_pred": 0.23933298885822296,
+      "top3": "LIMIT_BAL|PAY_1|MARRIAGE"
+    },
+    {
+      "kernel_width": 7.194,
+      "multiplier": 2.0,
+      "weighted_r2": 0.12760197515236438,
+      "unweighted_r2": 0.12676161378317563,
+      "surrogate_pred": 0.21645586187786964,
+      "blackbox_pred": 0.23933298885822296,
+      "top3": "LIMIT_BAL|PAY_1|MARRIAGE"
+    }
+  ],
+  "global": {
+    "shap_top10": {
+      "PAY_1": 0.3174,
+      "LIMIT_BAL": 0.2009,
+      "BILL_AMT1": 0.1872,
+      "PAY_2": 0.1225,
+      "PAY_AMT2": 0.12,
+      "PAY_AMT1": 0.1183,
+      "PAY_AMT3": 0.0933,
+      "PAY_AMT6": 0.0767,
+      "PAY_AMT4": 0.0728,
+      "PAY_3": 0.0597
+    },
+    "permutation_top10": {
+      "PAY_1": 0.067,
+      "LIMIT_BAL": 0.0192,
+      "BILL_AMT1": 0.0175,
+      "PAY_2": 0.0074,
+      "PAY_AMT1": 0.0047,
+      "PAY_AMT3": 0.0045,
+      "BILL_AMT2": 0.0041,
+      "PAY_AMT2": 0.0032,
+      "PAY_5": 0.0031,
+      "PAY_4": 0.0019
+    },
+    "global_surrogate": {
+      "type": "DecisionTreeRegressor(max_depth=3) trained on black-box P(default)",
+      "train_r2": 0.8470458430581485,
+      "test_r2": 0.8551382037784288,
+      "test_agreement_at_threshold": 0.9259176863181312,
+      "test_mean_abs_diff": 0.05676545285774908,
+      "threshold": 0.28,
+      "band": "Good"
+    },
+    "group_audit_sex": {
+      "Female": {
+        "n": 2747.0,
+        "actual_default_rate": 0.202,
+        "mean_predicted_prob": 0.211,
+        "predicted_positive_rate": 0.2141,
+        "true_positive_rate": 0.5568,
+        "false_positive_rate": 0.1273
+      },
+      "Male": {
+        "n": 1748.0,
+        "actual_default_rate": 0.2517,
+        "mean_predicted_prob": 0.2377,
+        "predicted_positive_rate": 0.274,
+        "true_positive_rate": 0.5614,
+        "false_positive_rate": 0.1774
+      }
+    }
+  },
+  "n_eval": 30
+}

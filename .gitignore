@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+data/raw/*.xls
+reports/phase4_output.txt
+.vs/
+.DS_Store
+.streamlit/secrets.toml
+# Course handout (not ours to publish)
+Project 2 - MLOps and ExplainableML.pdf

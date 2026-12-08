@@ -1,0 +1,204 @@
+{
+  "target": "default",
+  "positive_class": "Default next month (1)",
+  "features": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "categorical": [
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE"
+  ],
+  "numeric": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "category_labels": {
+    "SEX": {
+      "1": "Male",
+      "2": "Female"
+    },
+    "EDUCATION": {
+      "1": "Graduate school",
+      "2": "University",
+      "3": "High school",
+      "4": "Other"
+    },
+    "MARRIAGE": {
+      "1": "Married",
+      "2": "Single",
+      "3": "Other"
+    }
+  },
+  "pay_status_labels": {
+    "-2": "No credit use",
+    "-1": "Paid in full",
+    "0": "Revolving credit (min. paid)",
+    "1": "1 month late",
+    "2": "2 months late",
+    "3": "3 months late",
+    "4": "4 months late",
+    "5": "5 months late",
+    "6": "6 months late",
+    "7": "7 months late",
+    "8": "8+ months late"
+  },
+  "ranges": {
+    "LIMIT_BAL": {
+      "min": 10000.0,
+      "max": 800000.0,
+      "median": 140000.0
+    },
+    "SEX": {
+      "min": 1.0,
+      "max": 2.0,
+      "median": 2.0
+    },
+    "EDUCATION": {
+      "min": 1.0,
+      "max": 4.0,
+      "median": 2.0
+    },
+    "MARRIAGE": {
+      "min": 1.0,
+      "max": 3.0,
+      "median": 2.0
+    },
+    "AGE": {
+      "min": 21.0,
+      "max": 75.0,
+      "median": 34.0
+    },
+    "PAY_1": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "PAY_2": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "PAY_3": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "PAY_4": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "PAY_5": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "PAY_6": {
+      "min": -2.0,
+      "max": 8.0,
+      "median": 0.0
+    },
+    "BILL_AMT1": {
+      "min": -165580.0,
+      "max": 746814.0,
+      "median": 22821.0
+    },
+    "BILL_AMT2": {
+      "min": -69777.0,
+      "max": 605943.0,
+      "median": 21718.0
+    },
+    "BILL_AMT3": {
+      "min": -157264.0,
+      "max": 1664089.0,
+      "median": 20376.0
+    },
+    "BILL_AMT4": {
+      "min": -81334.0,
+      "max": 628699.0,
+      "median": 19258.0
+    },
+    "BILL_AMT5": {
+      "min": -61372.0,
+      "max": 823540.0,
+      "median": 18236.0
+    },
+    "BILL_AMT6": {
+      "min": -339603.0,
+      "max": 699944.0,
+      "median": 17287.0
+    },
+    "PAY_AMT1": {
+      "min": 0.0,
+      "max": 873552.0,
+      "median": 2100.0
+    },
+    "PAY_AMT2": {
+      "min": 0.0,
+      "max": 1684259.0,
+      "median": 2009.0
+    },
+    "PAY_AMT3": {
+      "min": 0.0,
+      "max": 889043.0,
+      "median": 1846.0
+    },
+    "PAY_AMT4": {
+      "min": 0.0,
+      "max": 621000.0,
+      "median": 1500.0
+    },
+    "PAY_AMT5": {
+      "min": 0.0,
+      "max": 426529.0,
+      "median": 1513.0
+    },
+    "PAY_AMT6": {
+      "min": 0.0,
+      "max": 528666.0,
+      "median": 1500.0
+    }
+  },
+  "random_seed": 42
+}

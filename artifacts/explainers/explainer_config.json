@@ -1,0 +1,42 @@
+{
+  "model": "xgboost",
+  "class_explained": 1,
+  "class_explained_label": "Default next month (1)",
+  "lime": {
+    "mode": "classification",
+    "num_features": 10,
+    "num_samples": 5000,
+    "kernel": "exp(-D^2 / (2 w^2)) on standardized features (lime package convention)",
+    "kernel_width": 3.5968736424845393,
+    "kernel_width_rule": "0.75 * sqrt(p), p = 23",
+    "discretize_continuous": true,
+    "discretizer": "quartile",
+    "default_seed": 42,
+    "categorical_features": [
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE"
+    ],
+    "output": "P(default=1) from predict_proba",
+    "surrogate": "Ridge(alpha=1) on interpretable (binary) representation"
+  },
+  "shap": {
+    "explainer": "TreeExplainer (TreeSHAP, exact)",
+    "feature_perturbation": "interventional",
+    "background_rows": 100,
+    "background_source": "random sample of training set",
+    "scales": {
+      "log_odds": "model_output='raw' (XGBoost margin) - primary, additive",
+      "probability": "model_output='probability' - same output as LIME, used for agreement"
+    }
+  },
+  "agreement": {
+    "top_k": 3,
+    "ranking": "absolute importance",
+    "lime_input": "LIME weights (probability scale)",
+    "shap_input": "SHAP values on probability scale (same output and class as LIME)"
+  },
+  "versions": {
+    "shap": "0.54.1"
+  }
+}
