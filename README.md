@@ -98,9 +98,11 @@ tests/      pytest tests
 Moderate discrimination (ROC-AUC 0.78); data from 2005 and one bank; uses sex, age and marital status (higher false-positive rate for men in our audit); LIME has low local fidelity on this model; explanations describe model behaviour, not causes. Not for real credit decisions.
 
 ## Team
-- [Name, ID]: [contribution]
-- [Name, ID]: [contribution]
-- [Name, ID]: [contribution]
+| Member | ID | Contribution |
+|---|---|---|
+| Javeria Khan | 31662 | Streamlit application and input validation, automated tests, GitHub repository, README and deployment |
+| Qurat ul Ain Siddique | 30565 | Data loading, exploratory analysis, preprocessing and leakage-free splits, model training and hyperparameter tuning |
+| Maneeha Noor Raffat | 30505 | LIME and SHAP implementation, explanation evaluation on 30 test clients, case analysis, seed stability check, report |
 
 ## AI tools declaration
 See [AI.md](AI.md).
