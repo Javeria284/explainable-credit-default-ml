@@ -1,4 +1,4 @@
-﻿"""Explainable credit-default prediction app (Streamlit). Inference only: loads saved artifacts, never retrains.
+"""Explainable credit-default prediction app (Streamlit). Inference only: loads saved artifacts, never retrains.
 
 Run locally:  streamlit run app/app.py
 """
@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from components import lime_bar, shap_bar, shap_waterfall  # noqa: E402
+from components import (BRAND, facts, hero, lime_bar, risk_meter, shap_bar, shap_waterfall,  # noqa: E402
+                        top3_cards)
+from theme import apply_theme  # noqa: E402
 from utils import (DISCLAIMER, FEATURE_DESCRIPTIONS, describe_value, load_artifacts, log,  # noqa: E402
                    plain_language, validate_input)
 from src.config import FEATURES, FIGURES  # noqa: E402
@@ -22,6 +23,7 @@ from src.explainability import Explainers, agreement, predict_label  # noqa: E40
 from src.preprocessing import CATEGORY_LABELS, PAY_STATUS_LABELS  # noqa: E402
 
 st.set_page_config(page_title="Explainable Credit Default Prediction", page_icon="💳", layout="wide")
+apply_theme()
 
 
 @st.cache_resource(show_spinner="Loading model and explainers ...")
@@ -65,15 +67,21 @@ def get_explanations():
         return cached_explanations(x_key(x))
 
 
+def go_to(name: str):
+    """Button callback: switch page by setting the navigation radio."""
+    st.session_state["page"] = name
+
+
 def need_prediction():
-    st.info("👉 First enter a client on the **Make a Prediction** page and click **Predict**.")
+    st.info("First enter a client on the **Make a Prediction** page and click **Predict**.", icon=":material/arrow_forward:")
+    st.button("Make a prediction", type="primary", icon=":material/edit_note:", on_click=go_to, args=("Make a Prediction",))
 
 
 # ----------------------------------------------------------------------------- sidebar
-st.sidebar.title("💳 Credit Default XAI")
+st.sidebar.html(BRAND)
 PAGES = ["Home", "Make a Prediction", "LIME Explanation", "SHAP Explanation", "Explanation Agreement",
          "Model Information", "Evaluation Results"]
-page = st.sidebar.radio("Navigate", PAGES, key="page")
+page = st.sidebar.radio("Navigate", PAGES, key="page", label_visibility="collapsed")
 if "x" in st.session_state:
     st.sidebar.success(f"Current client: P(default) = {st.session_state['prob']:.1%}")
 st.sidebar.caption(f"Model: {MODEL_NAMES.get(META['final_model'], META['final_model'])} · "
@@ -82,11 +90,13 @@ st.sidebar.caption(f"Model: {MODEL_NAMES.get(META['final_model'], META['final_mo
 
 # ----------------------------------------------------------------------------- pages
 def page_home():
-    st.title("Explainable Credit Card Default Prediction")
-    st.markdown(
-        "This app predicts whether a credit card client will **default on next month's payment** and explains "
-        "each prediction with **LIME** and **SHAP**, together with diagnostics that show how far those explanations "
-        "can be trusted.")
+    st.html(hero(
+        "Explainable Credit Card Default Prediction",
+        "This app predicts whether a credit card client will <b>default on next month's payment</b> and explains "
+        "each prediction with <b>LIME</b> and <b>SHAP</b>, together with diagnostics that show how far those explanations "
+        "can be trusted."))
+    st.button("Make a prediction", type="primary", icon=":material/arrow_forward:", on_click=go_to,
+              args=("Make a Prediction",))
     tm = META["test_metrics"]
     c = st.columns(4)
     c[0].metric("Test ROC-AUC", f"{tm['at_0.5']['roc_auc']:.3f}")
@@ -94,16 +104,16 @@ def page_home():
     c[2].metric(f"Recall @ {THR:.2f}", f"{tm['at_tuned_threshold']['recall']:.3f}")
     c[3].metric(f"F1 @ {THR:.2f}", f"{tm['at_tuned_threshold']['f1']:.3f}")
     st.subheader("Project summary")
-    st.markdown(f"""
-| | |
-|---|---|
-| **Dataset** | UCI *Default of Credit Card Clients* (Taiwan, 2005), 30,000 clients, 23 input features, CC BY 4.0 |
-| **Objective** | Binary classification: default next month (1) vs no default (0); 22.1% positives |
-| **Selected model** | {MODEL_NAMES.get(META['final_model'])} (best validation ROC-AUC among black-box models), compared with Logistic Regression and Random Forest |
-| **Decision threshold** | {THR:.2f} (maximises F1 on the validation set) |
-| **Explanations** | LIME (local surrogate, Ch. 19) with local weighted R²; SHAP TreeExplainer (Ch. 20) with reconstruction check; top-3 agreement |
-| **MLOps** | Saved artifacts loaded at start-up; the app never retrains |
-""")
+    st.html(facts([
+        ("Dataset", "UCI <i>Default of Credit Card Clients</i> (Taiwan, 2005), 30,000 clients, 23 input features, CC BY 4.0"),
+        ("Objective", "Binary classification: default next month (1) vs no default (0); 22.1% positives"),
+        ("Selected model", f"{MODEL_NAMES.get(META['final_model'])} (best validation ROC-AUC among black-box models), "
+                           "compared with Logistic Regression and Random Forest"),
+        ("Decision threshold", f"{THR:.2f} (maximises F1 on the validation set)"),
+        ("Explanations", "LIME (local surrogate, Ch. 19) with local weighted R²; SHAP TreeExplainer (Ch. 20) with "
+                         "reconstruction check; top-3 agreement"),
+        ("MLOps", "Saved artifacts loaded at start-up; the app never retrains"),
+    ]))
     st.markdown("**How to use:** go to *Make a Prediction*, enter a client (or load an example), click **Predict**, "
                 "then open the LIME, SHAP and Agreement pages.")
     st.warning(DISCLAIMER)
@@ -180,16 +190,16 @@ def input_form():
         for i in range(1, 7):
             with c[i - 1]:
                 vals[f"PAY_AMT{i}"] = num(f"PAY_AMT{i}", 1000.0, 0.0)
-        submitted = st.form_submit_button("🔮 Predict", type="primary", width="stretch")
+        submitted = st.form_submit_button("Predict", type="primary", width="stretch", icon=":material/insights:")
     return submitted, vals
 
 
 def page_predict():
     st.title("Make a Prediction")
     ensure_form_state()
-    c1, c2 = st.columns([1, 3])
+    c1, c2 = st.columns([1, 2], vertical_alignment="center")
     with c1:
-        if R["examples"] is not None and st.button("🎲 Load a random test-set client"):
+        if R["examples"] is not None and st.button("Load a random test-set client", icon=":material/shuffle:"):
             row = R["examples"].sample(1).iloc[0]
             set_form_values({f: float(row[f]) for f in FEATURES})   # fills the form below
             st.session_state["example_label"] = int(row["default"]) if "default" in row else None
@@ -223,6 +233,7 @@ def page_predict():
         st.session_state["form_values"] = dict(vals)
         st.session_state.update(x=x, prob=prob)
         log.info("Prediction made: p=%.4f", prob)
+        st.toast(f"Prediction ready: {prob:.1%} chance of default", icon=":material/check_circle:")
 
     if "x" in st.session_state:
         prob = st.session_state["prob"]
@@ -233,12 +244,14 @@ def page_predict():
         c[0].metric("Predicted class", label)
         c[1].metric("P(default = 1)", f"{prob:.1%}")
         c[2].metric("P(no default = 0)", f"{1 - prob:.1%}")
-        st.progress(min(max(prob, 0.0), 1.0), text=f"Default probability {prob:.1%} (threshold {THR:.0%})")
+        st.html(risk_meter(prob, THR))
         res = get_explanations()
         if res:
             st.markdown("#### In plain language")
             st.markdown(plain_language(prob, THR, res[1]["table"], FMETA))
-        st.caption("Open the LIME, SHAP and Agreement pages in the sidebar for the full explanations and diagnostics.")
+        st.caption("Open the LIME, SHAP and Agreement pages for the full explanations and diagnostics.")
+        for col, name in zip(st.columns(3), ["LIME Explanation", "SHAP Explanation", "Explanation Agreement"]):
+            col.button(name, width="stretch", on_click=go_to, args=(name,), key=f"go_{name}")
         st.warning(DISCLAIMER)
     else:
         st.info("Fill in the form (or load a random client) and click **Predict**.")
@@ -263,7 +276,7 @@ def page_lime():
     msg = (f"Fidelity band: **{band}**. Course guidance: R² > 0.9 excellent, 0.7–0.9 good, 0.5–0.7 moderate, "
            "≤ 0.5 poor (do not rely on it).")
     (st.success if lime_res["weighted_r2"] > 0.7 else st.warning if lime_res["weighted_r2"] > 0.5 else st.error)(msg)
-    st.pyplot(lime_bar(lime_res["table"]), clear_figure=True)
+    st.html(lime_bar(lime_res["table"]))
     t = lime_res["table"].copy()
     t["direction"] = np.where(t["weight"] > 0, "↑ raises risk", "↓ lowers risk")
     t["description"] = t["feature"].map(FEATURE_DESCRIPTIONS)
@@ -302,15 +315,14 @@ def page_shap():
     ok = lo["abs_error"] < 1e-4
     (st.success if ok else st.error)(
         "Reconstruction verified (error is floating-point rounding)." if ok else "Reconstruction error is large!")
-    st.pyplot(shap_waterfall(shap_res["explanation"]), clear_figure=True)
-    plt.close("all")
+    st.html(shap_waterfall(shap_res["explanation"]))
     with st.expander("Same explanation on the probability scale (used for LIME–SHAP agreement)"):
         c = st.columns(4)
         c[0].metric("Baseline", f"{pr['baseline']:.4f}")
         c[1].metric("Reconstructed", f"{pr['reconstructed']:.4f}")
         c[2].metric("Actual P(default)", f"{pr['actual']:.4f}")
         c[3].metric("Absolute error", f"{pr['abs_error']:.2e}")
-        st.pyplot(shap_bar(shap_res["table"]), clear_figure=True)
+        st.html(shap_bar(shap_res["table"]))
     t = shap_res["table"].copy()
     t["description"] = t["feature"].map(FEATURE_DESCRIPTIONS)
     t["input value"] = [describe_value(f, v, FMETA) for f, v in zip(t["feature"], t["value"])]
@@ -324,10 +336,7 @@ def page_agreement():
     if res is None:
         return need_prediction()
     lime_res, shap_res, ag = res
-    c = st.columns(3)
-    c[0].markdown("**LIME top 3**\n\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(ag["lime_top"], 1)))
-    c[1].markdown("**SHAP top 3**\n\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(ag["shap_top"], 1)))
-    c[2].markdown("**Shared**\n\n" + ("\n".join(f"- {f}" for f in ag["shared"]) or "_none_"))
+    st.html(top3_cards(ag["lime_top"], ag["shap_top"], ag["shared"]))
     c = st.columns(2)
     c[0].metric("Top-3 agreement", f"{ag['n_shared']}/3 = {ag['top_k_agreement']:.2%}")
     da = ag["directional_agreement"]
