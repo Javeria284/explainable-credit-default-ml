@@ -1,7 +1,7 @@
 """Cleaning, train/val/test split and preprocessing pipelines.
 
 Run once:  python -m src.preprocessing
-Creates data/processed/{train,val,test}.csv and artifacts/preprocessing/feature_metadata.json
+it Creates data/processed/{train,val,test}.csv and artifacts/preprocessing/feature_metadata.json
 """
 import json
 
