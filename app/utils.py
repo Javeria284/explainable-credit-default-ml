@@ -111,11 +111,3 @@ def plain_language(prob: float, threshold: float, shap_table: pd.DataFrame, feat
     text += ("These explanations describe how the model uses the information it was given; they are not proof "
              "that any factor *causes* default, and changing one value will not necessarily change the outcome.")
     return text.replace("$", "\\$")  # stop Streamlit reading NT$ ... NT$ as LaTeX
-
-DISCLAIMER = (
-    "⚠️ **Limitations.** This is a university project model trained on 2005 data from one Taiwanese bank. "
-    "Predictions are probabilities, not certainties (test ROC-AUC ≈ 0.78), and they can be wrong. LIME explanations "
-    "are approximate: check the local fidelity R² (below 0.7 the course guidance says not to rely on them). "
-    "SHAP values depend on the chosen background data. Neither method shows causation. "
-    "The model uses sex, age and marital status, which raises fairness concerns. Do not use it for real credit decisions."
-)

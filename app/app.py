@@ -16,7 +16,7 @@ import streamlit as st  # noqa: E402
 from components import (BRAND, facts, hero, lime_bar, risk_meter, shap_bar, shap_waterfall,  # noqa: E402
                         top3_cards)
 from theme import apply_theme  # noqa: E402
-from utils import (DISCLAIMER, FEATURE_DESCRIPTIONS, describe_value, load_artifacts, log,  # noqa: E402
+from utils import (FEATURE_DESCRIPTIONS, describe_value, load_artifacts, log,  # noqa: E402
                    plain_language, validate_input)
 from src.config import FEATURES, FIGURES  # noqa: E402
 from src.explainability import Explainers, agreement, predict_label  # noqa: E402
@@ -116,7 +116,6 @@ def page_home():
     ]))
     st.markdown("**How to use:** go to *Make a Prediction*, enter a client (or load an example), click **Predict**, "
                 "then open the LIME, SHAP and Agreement pages.")
-    st.warning(DISCLAIMER)
 
 
 PAY_COLS = [f"PAY_{i}" for i in range(1, 7)]
@@ -252,7 +251,6 @@ def page_predict():
         st.caption("Open the LIME, SHAP and Agreement pages for the full explanations and diagnostics.")
         for col, name in zip(st.columns(3), ["LIME Explanation", "SHAP Explanation", "Explanation Agreement"]):
             col.button(name, width="stretch", on_click=go_to, args=(name,), key=f"go_{name}")
-        st.warning(DISCLAIMER)
     else:
         st.info("Fill in the form (or load a random client) and click **Predict**.")
 
