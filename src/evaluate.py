@@ -34,7 +34,7 @@ def report_text(y_true, proba, threshold) -> str:
 
 
 def save_test_plots(y_true, probas: dict, final_name: str, threshold: float, outdir) -> None:
-    """ROC + PR curves for all models, confusion matrix for the final model."""
+    """ROC + PR curves for all models, confusion matrix for the final model: """
     outdir.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(6, 5))
     for name, p in probas.items():
