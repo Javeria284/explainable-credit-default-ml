@@ -1,5 +1,5 @@
-# Explainable Credit Card Default Prediction
-
+# Explainable Credit Card Default Prediction 
+#.
 An end-to-end machine learning application that predicts whether a credit card client will default on next month's payment and explains every prediction with **LIME** and **SHAP**, including fidelity, reconstruction and agreement diagnostics. Built for *Introduction to Machine Learning, Project 2* (IBA, Fall 2026).
 
 - **Live app:** https://credit-default-xai-iba.streamlit.app
