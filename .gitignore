@@ -4,7 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 data/raw/*.xls
-reports/phase4_output.txt
+figures/phase4_output.txt
 .vs/
 .DS_Store
 .streamlit/secrets.toml

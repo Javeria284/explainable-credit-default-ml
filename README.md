@@ -38,21 +38,21 @@ Banks need to identify clients likely to default, but a risk score alone is not 
 | Top-3 agreement | 0.667 | 0.667 |
 | Directional agreement (27 clients with shared features) | 0.957 | 1.000 |
 
-SHAP reconstructs every prediction to floating-point precision. LIME's local fidelity is poor for all 30 clients, so LIME weights are treated as rough indications and SHAP is the primary explanation. Also included: three case studies, a 5-seed LIME stability check, a kernel-width sensitivity check, global SHAP plots, permutation importance, a depth-3 global surrogate (test fidelity R² = 0.855) and an audit by sex. Results: `reports/evaluation_summary.json`, `reports/figures/`, `reports/tables/`.
+SHAP reconstructs every prediction to floating-point precision. LIME's local fidelity is poor for all 30 clients, so LIME weights are treated as rough indications and SHAP is the primary explanation. Also included: three case studies, a 5-seed LIME stability check, a kernel-width sensitivity check, global SHAP plots, permutation importance, a depth-3 global surrogate (test fidelity R² = 0.855) and an audit by sex. Results: `figures/evaluation_summary.json`, `figures/plots/`, `figures/tables/`.
 
 ## Application
 Streamlit app with 7 pages: Home, Make a Prediction (validated input form, class probabilities, plain-language explanation), LIME Explanation, SHAP Explanation, Explanation Agreement, Model Information, Evaluation Results.
 
 | Prediction form | LIME explanation |
 |---|---|
-| ![Prediction form](reports/screenshots/1796758050871_image.png) | ![LIME explanation](reports/screenshots/1796757926411_image.png) |
+| ![Prediction form](figures/screenshots/1796758050871_image.png) | ![LIME explanation](figures/screenshots/1796757926411_image.png) |
 | **SHAP reconstruction check** | **SHAP waterfall** |
-| ![SHAP reconstruction check](reports/screenshots/1796757983426_image.png) | ![SHAP waterfall](reports/screenshots/1796757991871_image.png) |
+| ![SHAP reconstruction check](figures/screenshots/1796757983426_image.png) | ![SHAP waterfall](figures/screenshots/1796757991871_image.png) |
 
 ## MLOps practices implemented
 - Training and inference are separate: `src/train.py` and `src/explanation_evaluation.py` create artifacts; `app/app.py` only loads them and **never retrains**.
 - Saved artifacts: final model pipeline (`artifacts/models/final_model.joblib`), preprocessing pipeline, feature metadata, model metadata (versions, threshold, parameters, training time), explainer inputs (LIME training data, SHAP background, `explainer_config.json`). Explainers are rebuilt from these at start-up instead of being pickled.
-- Fixed random seeds; pinned dependency versions (`requirements.txt`); experiment records in `reports/tables/` (hyperparameter search results, model comparison).
+- Fixed random seeds; pinned dependency versions (`requirements.txt`); experiment records in `figures/tables/` (hyperparameter search results, model comparison).
 - Input validation, error handling, application logging and artifact version information in the app.
 - 12 automated tests (`pytest`): preprocessing, prediction and artifact loading, SHAP reconstruction, LIME diagnostics, agreement formula.
 - Not implemented: CI/CD, automated monitoring, model registry.
@@ -90,7 +90,7 @@ app/        Streamlit application (app.py, components.py, utils.py)
 notebooks/  EDA and preprocessing notebook
 artifacts/  saved model, preprocessing, explainer inputs, evaluation outputs
 data/       raw CSV copy and processed train/val/test splits
-reports/    figures, tables, screenshots, evaluation_summary.json
+figures/    plots, tables, screenshots, evaluation_summary.json
 tests/      pytest tests
 ```
 
